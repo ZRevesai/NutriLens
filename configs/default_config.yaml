@@ -1,0 +1,83 @@
+# NutriLens Default Configuration
+
+# Model Architecture
+model:
+  num_nutrients: 10
+  num_deficiencies: 5
+  image_size: 224
+  base_channels: 32
+  demographic_features: 20
+  pretrained_backbone: true
+
+# Training Configuration
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  beta1: 0.9
+  beta2: 0.999
+
+  # Loss weights (Equation 19)
+  alpha: 0.4   # Nutrient loss weight
+  beta: 0.3    # Deficiency loss weight
+  gamma: 0.3   # Interpretability loss weight
+
+  # Interpretability regularization
+  lambda_s: 0.1  # Sparsity regularization
+  lambda_c: 0.3  # Consistency regularization
+  lambda_a: 0.2  # Attribution preservation
+
+  # Learning rate scheduling (Equation 26)
+  decay_rate: 0.1
+  decay_steps: 30
+
+  # Early stopping
+  early_stopping_patience: 10
+  save_every: 5
+
+# Data Configuration
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  num_workers: 4
+
+  # Augmentation probabilities
+  augmentation:
+    image_prob: 0.7
+    text_prob: 0.5
+    demographic_prob: 0.3
+
+# Paths
+paths:
+  data_dir: "data"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  output_dir: "results"
+
+# Device Configuration
+device:
+  device: "cuda"  # or "cpu"
+  gpu_id: 0
+
+# Hardware Requirements (from paper)
+hardware:
+  min_ram_gb: 4
+  recommended_ram_gb: 8
+  storage_gb: 2
+  gpu_vram_gb: 4  # optional
+
+# Performance Targets (from paper Table 1)
+performance:
+  processing_speed_ms: 15
+  memory_per_sample_kb: 512
+  gpu_peak_gb: 2
+
+# Interpretability Metrics Thresholds
+interpretability:
+  nutrition_precision_threshold: 0.80
+  attribution_accuracy_threshold: 0.75
+  explanation_accuracy_threshold: 0.85
+  computation_overhead_max_pct: 10
+  stability_coefficient_min: 0.70
